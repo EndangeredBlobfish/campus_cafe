@@ -14,9 +14,14 @@ public class Menu {
 		Beverage beverage = new Beverage("B01", "Coffee", BigDecimal.valueOf(2.50));
 		items.add(beverage);
 		
-		 beverage = new Beverage("B02", "Tea", BigDecimal.valueOf(3.50));
+		beverage = new Beverage("B02", "Tea", BigDecimal.valueOf(3.50));
 		items.add(beverage);
 		
+		Food food = new Food("F01", "Burger", BigDecimal.valueOf(1.75));
+		items.add(food);
+		
+		food = new Food("F02", "Sandwich", BigDecimal.valueOf(5.50));
+		items.add(food);
 	}
 	
 	public void displayMenu() {

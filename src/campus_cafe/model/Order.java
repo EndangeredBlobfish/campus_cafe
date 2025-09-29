@@ -1,62 +1,61 @@
 package campus_cafe.model;
 
-import java.util
-import java.math.BigDecimal;*;
+import java.math.BigDecimal;
+import java.util.*;
 
 public class Order {
 	List<LineItem> lineItems = new ArrayList<>();
 	
-}
-	public Order () {
-		
-
-	}
-	//only need 1 addLineItem method), greater functionality
-	//public void addLineItem(String name, int quantity, BigDecimal cost) {
-		//LineItem item = new LineItem(name, quantity, cost);
-		
-		//lineItems.add(item);
-		
-	
-	// Add the calculated sales tax for this item to the class's salesTax field.
+		public Order () {
+			
 	}
 	
-
+	public void addLineItem(String name, int quantity, BigDecimal cost) {
+		LineItem item = new LineItem(name, quantity, cost);
+		
+		lineItems.add(item);
+	}
+	
+// Overload Method
 	public void addLineItem(Product product) {
-		addLineItem(product.getName(), product.getQuantity(), product.getBasePrice());
-		
-	
-	}
-	
-	public BigDecimal getSalesTax() {
-		return this.salesTax;
-		
+		addLineItem(product.getName(), product.getQuantity(), product.price());
 	}
 	
 	public BigDecimal calculateSalesTax() {
 		BigDecimal salesTax = BigDecimal.valueOf(0);
 		
-		for(Lineitem lineItem: lineItems) {
+		for(LineItem lineItem: lineItems) {
 			salesTax = salesTax.add(lineItem.getCost()
-					.multiply(BigDecimal.valueOf(.085)
-							.multiply(BigDecimal.valueOf(.getQuantity())));
-			//.085 is the sales tax
+					.multiply(BigDecimal.valueOf(.085)));	
 		}
 		
 		return salesTax;
 	}
 	
+	public BigDecimal calculateTotalOrder() {
+		BigDecimal grandTotal = BigDecimal.valueOf(0);
+		
+		for(LineItem lineItem: lineItems) {
+			grandTotal = grandTotal.add(lineItem.getCost());	
+		}
+		
+		grandTotal = grandTotal.add(calculateSalesTax());
+		
+		return grandTotal;
+	}
 	
 	
-	public List<Strings> getFormattedLineItems() {
+	
+	public List<String> getFormattedLineItems() {
 		List<String> formattedItems = new ArrayList<>();
 		
 		for(LineItem lineItem: lineItems) {
 			String newItem = String.format("(%d) %s -- $%.2f", 
-					lineItem.getQuantity() lineItem.getName(), lineItem.getCost());
+					lineItem.getQuantity(), lineItem.getName(), lineItem.getCost());
+			
+			formattedItems.add(newItem);
 		}
 		
-		//"%s" is the first parameter, %.2f next paramater
 		return formattedItems;
 		
 	}

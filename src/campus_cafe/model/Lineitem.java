@@ -1,6 +1,8 @@
 package campus_cafe.model;
 
-public class Lineitem {
+import java.math.BigDecimal;
+
+public class LineItem {
 		private String name;
 		private int quantity;
 		private BigDecimal cost;
